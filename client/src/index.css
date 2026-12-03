@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Minimalist, calming palette with sophisticated depth */
+  --font-sans: 'Outfit', sans-serif;
+  --font-display: 'Playfair Display', serif;
+
+  --background: 210 20% 98%;
+  --foreground: 220 15% 20%;
+  
+  --primary: 215 25% 27%;      /* Deep Slate Blue */
+  --primary-foreground: 210 20% 98%;
+  
+  --secondary: 35 30% 92%;     /* Warm Cream */
+  --secondary-foreground: 220 15% 20%;
+  
+  --muted: 210 20% 94%;
+  --muted-foreground: 215 15% 50%;
+  
+  --accent: 190 40% 90%;       /* Soft Cyan Mist */
+  --accent-foreground: 215 25% 27%;
+  
+  --destructive: 0 60% 65%;
+  --destructive-foreground: 0 0% 100%;
+  
+  --border: 215 15% 90%;
+  --input: 215 15% 90%;
+  --ring: 215 25% 27%;
+  
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased font-sans overflow-x-hidden;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+  
+  .parallax-section {
+    perspective: 1000px;
+  }
+  
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
